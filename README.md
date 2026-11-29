@@ -185,3 +185,7 @@ agent-astromech/
 MIT — 詳見 [LICENSE](LICENSE)。
 
 *agent-astromech 是為 AI Coding Agent 工作流設計的隨行技能包。*
+
+---
+
+[![Support me on Ko-fi](https://ko-fi.com/img/githubbutton_sm.svg)](https://ko-fi.com/SanHsien)
