@@ -10,5 +10,8 @@
   "devDependencies": {
     "skills": "1.7.4",
     "skills-ref": "0.1.5"
+  },
+  "overrides": {
+    "tar": "^8.0.2"
   }
 }

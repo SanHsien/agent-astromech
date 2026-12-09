@@ -185,3 +185,7 @@ agent-astromech/
 MIT — see [LICENSE](LICENSE).
 
 *agent-astromech is an astromech workflow skills pack designed for AI Coding Agents.*
+
+---
+
+[![Support me on Ko-fi](https://ko-fi.com/img/githubbutton_sm.svg)](https://ko-fi.com/SanHsien)

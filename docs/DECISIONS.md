@@ -165,3 +165,11 @@ prompt 稽核（2026-11-22）指出「三行摘要」是輸出行數上限：檔
 而真正的目標（不把原始 diff／log 灌回主編排者）同段已寫清楚。`skills/token-optimizer/SKILL.md` 與兩份簡版
 改成「只回結論，不附過程與原始輸出」。`SKILL.md` 是上游檔，之後同步上游 `token-optimizer` 時這一行會衝突，
 以本條為準保留 fork 寫法。
+
+## 2026-12-09：Dependabot tar 告警（#1 起 9 筆，8 高 1 中）以 overrides 升到 8.x
+
+來源是維護工具鏈 `skills@1.7.4 → tar@7.5.22`；7.x 只修到 7.5.24，其餘告警要 8.0.0 以上。`package.json` 加
+`overrides: { tar: "^8.0.2" }`，鎖檔解析為 tar 8.1.5（`skills` 最新版 1.10.1 仍宣告 `tar ^7.5.22`，所以不能靠升 skills 解決）。
+驗證：`npx skills --version` 與 `skills-ref --help` 可執行，`tools\dev_check.ps1 -Quick` 通過。
+同輪順修：`a297f6c` 只在 `README.md` 加了 Ko-fi 按鈕，`README.en.md` 沒跟上，`tests/test_repo_contract.py` 的
+行數對等檢查從 11-29 起就是紅的；英文版補上同一段。
