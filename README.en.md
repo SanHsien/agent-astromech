@@ -10,7 +10,7 @@
 
 An astromech droid was never the protagonist, but every mission runs on it: securing mission plans, quietly fixing the ship from the socket, fighting memory loss, and managing workflow power.
 
-That's agent-astromech's job description — 14 skills covering things that "won't kill you if skipped, but keep the whole workflow alive when done":
+That's agent-astromech's job description — 15 skills covering things that "won't kill you if skipped, but keep the whole workflow alive when done":
 
 | Skill | One-liner | Astromech parallel |
 |---|---|---|
@@ -24,6 +24,7 @@ That's agent-astromech's job description — 14 skills covering things that "won
 | **new-mission** | Kickoff brief: look first, ask at most five questions, draft the plan, review it, wait for an explicit "go" — mint a reusable task prompt on the way, and close with a wrap-up report against the plan | Projects the mission plans; the squadron flies the trench only after the briefing |
 | **damage-report** | Five wrap-up questions run against the original ask before you report; the suggestions field says "none" when there's nothing real | Ship repaired, astromech runs diagnostics and reports damage — without waiting to be asked |
 | **blind-review** | Hand the change to a subagent that **never saw the conversation** to attack it; the main agent adds the assumptions and design decisions, and out comes a briefing for a human | Plugged into the port with no mission briefing — reading the light that is actually lit |
+| **model-change** | New-model checklist: finds hard-coded model IDs and headless calls with no model set, then lists what to decide across ten categories; it only audits, never edits settings | The hyperdrive is fixed but won't jump — only R2 knows it was switched off somewhere else |
 | **ai-review** | Send the work to **another model** for a second opinion, digest it, then write the report; says "self-review only" when no backend is there | Bickering with a different model — each covering the other's blind half |
 | **ai-search** | Ask once, get a **cited, checkable** live answer; says "not found" instead of filling from stale training data | Jacks into an external terminal — reading live station data, not stale intel from memory |
 | **token-optimizer** | Iron rules before multi-agent dispatch: model tiering, compressed reporting, stop after 3 failures | Power allocation — don't let shields drain the engines |
@@ -48,6 +49,7 @@ Start here — check which skills your tool can run:
 | new-mission⁷ | ✅ | ✅ (rules-only, zero tool deps) | ✅ (rules-only) | ✅ (rules-only) | ⚠️ paste as a kickoff protocol |
 | damage-report | ⚠️⁵ | ✅ (rules-only, zero tool deps) | ✅ (rules-only) | ✅ (Windows CLI runtime tested) | ⚠️ paste as a wrap-up checklist |
 | blind-review⁶ | ✅ (needs subagent dispatch) | ⚠️ no subagents → open a clean chat by hand | ⚠️ same | ⚠️ same | ⚠️ use a blank chat as the attacker |
+| model-change⁸ | ✅ (python3 plus your local `~/.claude` and the script folders you list) | ⚠️ checklist only (no local settings to scan) | ⚠️ checklist only | ⚠️ checklist only | ⚠️ paste in as a checklist |
 | ai-review | ✅ (needs a review backend⁴) | ⚠️ rules work; the script needs a shell | ⚠️ same | ⚠️ same | ⚠️ use prompts/ in another AI |
 | ai-search⁷ | ✅ (needs a search backend) | ⚠️ rules work; the script needs a shell | ⚠️ same | ⚠️ same | ⚠️ use prompts/ with built-in browsing |
 | token-optimizer | ✅ | ✅ (rules-only, no tool deps) | ⚠️ principles port¹ | ⚠️ principles port¹ | ⚠️ principles port¹ |
@@ -59,6 +61,7 @@ Start here — check which skills your tool can run:
 ³ The "instant doorbell" (messaging the target session right after a dropoff) is an optional enhancement that needs Claude Code v2.1.224+ cross-session messaging (officially macOS/Linux; messages to bypass-permissions sessions are held for manual approval); other tools skip it automatically — file-based handoff is unaffected.
 ⁴ `ai-review` needs a review backend (Codex CLI by default, swappable via `AI_REVIEW_CMD`) plus a POSIX shell. No backend or not signed in → `skipped_*` and it still **exits 0**, so it never breaks your flow; quota/network failures exit 2 by default, and `--soft-fail` makes those exit 0 too. It deliberately pins no model. macOS and Linux verify full POSIX permissions; Windows 11 Git Bash verifies the remaining behavior and explicitly skips the mode bit that NTFS cannot prove. **Free-tier accounts remain untested**. ⁵ Claude Code 2.1.231 on Windows did not produce the complete five-question contract **for `damage-report`** in non-interactive `-p` mode, so that cell is not backed by package success alone; interactive TUI needs a separate test. ⚠️ This is a **skill-specific** limit, not "skills don't run in `-p`" — the same `-p` mode ran `dropoff` end-to-end and wrote the card (see TEST_PLAN CROSS-05). ⁶ `recap` and `blind-review` were added in v0.7.0 and are **untested on every tool**: the ratings above are inferred from "rules-only" / "needs subagents", not measured.
 ⁷ `new-mission` and `ai-search` were adopted in v0.8.0 from upstream `tingyulu/MyR2D2` v0.7.3; v0.8.1–v0.8.4 added the Windows fixes and the measurements. Every rating above is now **measured**: the **install layer** on `codex`, `claude-code`, `gemini-cli`, `cursor` and `github-copilot` at **14/14, 0 Skipped** each; the **discovery layer** on Gemini (0 skills listed while untrusted, all **14 `[Enabled]`** once trusted — 0.58.0; the trusted-folder gate is silent); the **execution layer**, with `dropoff` run end-to-end on **Codex CLI, Claude Code CLI and Gemini CLI**, each produced card checked field-by-field against the spec, and all three independently degrading to "no doorbell capability → don't notify" (CROSS-05 — the first time this repo has ever measured it); `ai-search`'s 44-item behavior matrix on every push, its **`ok` path on both the default Codex backend and a pluggable one**, and failure classification against a real backend. **Still unmeasured**: the execution-layer spot check covers `dropoff` only, so it does not extend to skills needing an external connector (`flight-to-calendar`) or subagents (`blind-review`); `cursor`/`github-copilot` are install-layer only (neither tool is installed here); free-tier accounts are **deliberately not tested** (it would need a separate account, and borrowing someone else's proves nothing about yours — that is a decision, not a backlog item). `ai-search` needs a backend that **actually searches the web** (Codex CLI's built-in search by default, swappable via `AI_SEARCH_CMD` — the replacement must also search). No backend or not signed in → `skipped_*` and exit 0, so automation that only checks exit codes reads "skipped" as success; parse the final `AI_SEARCH_STATUS:` line on stdout to tell them apart. Per-item evidence: [docs/TEST_PLAN.md](docs/TEST_PLAN.md) section F, CROSS-02 and CROSS-05.
+⁸ `model-change` was adopted from upstream v0.9.1. Its scanner looks for **Claude Code settings and `claude -p` calls**; other tools have nothing for it to scan, so only the ten-category checklist applies. Self-test 56/56 on native Windows 11 (2026-12-25); installing and running it in other tools is untested.
 
 - **Gemini CLI / Codex CLI**: all three layers verified — Gemini measured on 0.58.0 in both discovery states (0/14 while untrusted, all 14 `[Enabled]` once trusted); the **trusted-folder gate is silent, so if skills don't show up, trust the project folder first**. Both passed the execution layer with `dropoff` (see TEST_PLAN CROSS-05).
 - **ChatGPT**: no CLI / no filesystem — manual paste is the only path (see adapters).
@@ -107,7 +110,7 @@ No CLI, nothing to install: [prompts/](prompts/) has paste-ready lite versions f
 
 First get the repo via the manual-copy `git clone` (or **Code → Download ZIP** on the GitHub page), then add the skill folders you want (`skills/<name>/`) to your Cowork project skills (or the project's `.claude/skills/`).
 
-Then trigger with `/save-all`, `/dropoff`, `/pickup`, `/recap`, `/daily-debrief`, `/new-mission`, `/damage-report`, `/blind-review`, `/ai-review`, `/ai-search`, etc., or natural language in either language.
+Then trigger with `/save-all`, `/dropoff`, `/pickup`, `/recap`, `/daily-debrief`, `/new-mission`, `/damage-report`, `/blind-review`, `/model-change`, `/ai-review`, `/ai-search`, etc., or natural language in either language.
 
 ## Updating
 
@@ -117,7 +120,7 @@ Installed skills are point-in-time snapshots — **new releases won't notify you
 npx skills update
 ```
 
-One command updates every installed skill (sources are recorded in the install-time lock file; `-g`/`-p` scopes to global/project). For plugin installs, update the marketplace via the `/plugin` UI. To get notified on new releases: **Watch → Custom → Releases** on this repo.
+One command updates every installed skill (sources are recorded in the install-time lock file; `-g`/`-p` scopes to global/project). For plugin installs, update the marketplace via the `/plugin` UI. To get notified on new releases: **Watch → Custom → Releases** on this repo. ⚠️ Skills **added to this repo later are not pulled in by `update`**; run `npx skills add SanHsien/agent-astromech` again.
 
 ## One skill set, two language habits
 
@@ -141,6 +144,7 @@ Claude follows the zh-TW instructions and replies in whatever language you speak
 | new-mission | None (pure rules; the `ai-review` hookup in step 3's advanced section is an optional cross-reference) |
 | damage-report | None (pure rules; the `/dropoff` mention in Q5 and the `ai-review` upgrade section are optional cross-references) |
 | blind-review | **An environment that can dispatch a read-only subagent** (the attacker not having the conversation is the whole premise; with no subagents, open a clean chat by hand instead). Complementary to `ai-review`, not overlapping: this one swaps context, that one swaps model family |
+| model-change | **python3** (standard library only; ships a 56-case `--selftest` and `tests/run.sh`). It scans the Claude Code settings folder and the script folders you list, never edits scanned files, and stays offline |
 | ai-review | **A review backend** (Codex CLI by default; `AI_REVIEW_CMD` swaps in any command that reads stdin and writes stdout) plus a POSIX shell. A built-in 600-second wall-clock timeout is adjustable with `--timeout`. No extra packages: no npm module, no brew formula, no API key of your own. Ships 52 regression tests (`tests/matrix.sh`, no quota burned) |
 | ai-search | **A web-searching backend** (Codex CLI's built-in `web_search` by default; `AI_SEARCH_CMD` swaps it, but the replacement must also search) plus a POSIX shell. No extra packages. Ships 44 regression tests (`tests/matrix.sh`, no quota burned, no network) |
 | token-optimizer | None (rules-only; Workflow-specific items need the Workflow tool — Workflow is Claude Code's multi-agent orchestration feature; §1's advanced backstop is Claude Code CLI-only) |
@@ -162,11 +166,11 @@ dropoff/pickup default to the zero-dependency file-based version; if you run you
 agent-astromech/
 ├── .claude-plugin/                    ← plugin.json + marketplace.json (single plugin)
 ├── .github/workflows/                 ← CI (YAML validation, content gate, behavior matrix, harvest tests)
-├── skills/                            ← 14 skills (zh-TW body, bilingual triggers)
+├── skills/                            ← 15 skills (zh-TW body, bilingual triggers)
 │   ├── save-all/  ├── dropoff/  ├── pickup/  ├── recap/
 │   ├── mission-log/  ├── daily-debrief/  ├── weekly-debrief/
 │   ├── new-mission/  ├── damage-report/  ├── blind-review/
-│   ├── ai-review/  ├── ai-search/
+│   ├── model-change/  ├── ai-review/  ├── ai-search/
 │   └── token-optimizer/  └── flight-to-calendar/
 ├── prompts/                           ← no-install lite prompts (paste into any chat)
 ├── docs/                              ← test plan + verification notes for external claims

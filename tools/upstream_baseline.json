@@ -2,10 +2,10 @@
   "schema_version": 1,
   "upstream": "tingyulu/MyR2D2",
   "default_branch": "main",
-  "reviewed_through": "32bef4ecbedf2f50b15abd9e1dbd3bacd5efa417",
+  "reviewed_through": "610939dfa2b352b021c28d06bebff4638b5e59b6",
   "reviewed_pr_through": 0,
   "reviewed_issue_through": 0,
   "reviewed_branches": {
-    "main": "32bef4ecbedf2f50b15abd9e1dbd3bacd5efa417"
+    "main": "610939dfa2b352b021c28d06bebff4638b5e59b6"
   }
 }

@@ -173,3 +173,9 @@ prompt 稽核（2026-11-22）指出「三行摘要」是輸出行數上限：檔
 驗證：`npx skills --version` 與 `skills-ref --help` 可執行，`tools\dev_check.ps1 -Quick` 通過。
 同輪順修：`a297f6c` 只在 `README.md` 加了 Ko-fi 按鈕，`README.en.md` 沒跟上，`tests/test_repo_contract.py` 的
 行數對等檢查從 11-29 起就是紅的；英文版補上同一段。
+
+## 2026-12-25：採納上游 `model-change`（`32bef4e..610939d`）
+
+採納新 skill `model-change`，repo 由 14 支變 15 支；同時收下兩支測試矩陣的替身隔離。`systems-check` 不同，它在 Windows 跑不起來，維持延後；
+`model-change` 的掃描器在 Windows 自測全過，才在這輪收。掃描對象是 Claude Code 的設定，其他工具只剩檢查表可用，README 矩陣如實標示。
+Baseline 推進至 `610939dfa2b352b021c28d06bebff4638b5e59b6`。逐筆證據見 `docs/UPSTREAM.md` 同日段。

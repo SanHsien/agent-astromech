@@ -10,7 +10,7 @@
 
 Astromech 隨行機器人從來不是主角，但每場任務都靠它：把關鍵資料帶出來、在後座默默修飛船、對抗系統失憶、管理工作流能源。
 
-agent-astromech 就是這個定位 —— 14 支 skills，管的都是「不做不會死、但做了整個工作流才活得下去」的事:
+agent-astromech 就是這個定位 —— 15 支 skills，管的都是「不做不會死、但做了整個工作流才活得下去」的事:
 
 | Skill | 一句話 | Astromech 隱喻 |
 |---|---|---|
@@ -24,6 +24,7 @@ agent-astromech 就是這個定位 —— 14 支 skills，管的都是「不做�
 | **new-mission** | 開工簡報：先查再問（最多五題）、給計畫、送審、等明確的「做」才動手，順便產出可重用的任務 prompt；執行結束交對照計畫的收尾報告 | 投影作戰藍圖，團隊確認路線可行才升空 |
 | **damage-report** | 收尾自檢五問：寫回報前先對照原始需求跑一輪；建議欄沒有就寫「無」 | 修完系統自己跑一輪診斷，主動回報損傷——不等呼叫 |
 | **blind-review** | 派一個**沒看過對話**的子代理攻擊你的改動，主代理補上假設與設計決策，產出給人看的導讀 | 插進接口時沒讀過作戰簡報——讀的是儀表上真實亮著的燈 |
+| **model-change** | 新模型上線盤點：掃出寫死的模型 ID 與沒寫模型的無頭呼叫，照十類檢查表列成決策清單；只盤點、不自己改設定 | 超光速引擎修好了卻跳不了，只有 R2 知道它是被別處關掉的 |
 | **ai-review** | 把產出送給**另一個模型**二審，消化意見後才寫回報；沒有後端就明講「僅自審」 | 跟另一個模型吵了一整輪，每次都是對方補上你漏的那半 |
 | **ai-search** | 問一句，回你**附來源、可複查**的即時答案；查不到就說查不到，不拿舊知識硬填 | 插進外部終端機，讀的是當下的連線數據，不是背出來的舊情報 |
 | **token-optimizer** | 多代理派工前的節流鐵則：模型分層、壓縮上報、失敗三次就停 | 能源分配，別讓護盾吃光動力 |
@@ -48,6 +49,7 @@ Claude 的 session 是**失憶的**：對話一關，沒寫進磁碟的東西全
 | new-mission⁷ | ✅ | ✅（規則類，零工具依賴） | ✅（規則類） | ✅（規則類） | ⚠️ 貼入當開工簡報流程 |
 | damage-report | ⚠️⁵ | ✅（規則類，零工具依賴） | ✅（規則類） | ✅（Windows CLI runtime 實測） | ⚠️ 貼入當收尾檢查清單 |
 | blind-review⁶ | ✅（需子代理派工） | ⚠️ 無子代理就改人工另開乾淨對話 | ⚠️ 同左 | ⚠️ 同左 | ⚠️ 另開一個空白對話當攻擊者 |
+| model-change⁸ | ✅（python3＋本機 `~/.claude` 與你列的腳本目錄） | ⚠️ 僅檢查表（沒有本機設定可掃） | ⚠️ 僅檢查表 | ⚠️ 僅檢查表 | ⚠️ 貼入當檢查表 |
 | ai-review | ✅（需二審後端⁴） | ⚠️ 規則可用、腳本要能跑 shell | ⚠️ 同左 | ⚠️ 同左 | ⚠️ 改用 prompts/ 貼進另一個 AI |
 | ai-search⁷ | ✅（需搜尋後端） | ⚠️ 規則可用、腳本要能跑 shell | ⚠️ 同左 | ⚠️ 同左 | ⚠️ 用 prompts/＋自帶 browsing |
 | token-optimizer | ✅ | ✅（規則類，無工具依賴） | ⚠️ 原則通用¹ | ⚠️ 原則通用¹ | ⚠️ 原則通用¹ |
@@ -59,6 +61,7 @@ Claude 的 session 是**失憶的**：對話一關，沒寫進磁碟的東西全
 ³ 「即時門鈴」（推球後直接傳訊喚醒對面 session）為選用增強，僅 Claude Code v2.1.224+ 的 cross-session messaging 生效（官方支援 macOS／Linux；送往 bypass-permissions session 的訊息會先押著等人工核准）；其他工具偵測不到就自動跳過，純檔案交接不受影響。
 ⁴ `ai-review` 需要一個二審後端（預設 Codex CLI，可用 `AI_REVIEW_CMD` 換掉）＋能跑 POSIX shell 的環境。沒有後端／沒登入時回報 `skipped_*` 並**照常回 0**，不會中斷流程；額度或網路類失敗預設回 2，加 `--soft-fail` 可讓它也回 0。腳本刻意不釘死模型（釘了會過期），若後端預設模型不在你的方案內，用 `--model` 指定。macOS 與 Linux 會驗完整 POSIX 權限；Windows 11 Git Bash 驗其餘行為並明確略過 NTFS 無法證明的 mode bit。**免費方案帳號仍未實測**。⁵ Claude Code 2.1.231 的 Windows 非互動 `-p` 抽測**對 `damage-report`** 未產出完整五問，故該格不以 package 成功替 runtime 背書；互動 TUI 需另測。⚠️ 這是**特定 skill 的**限制，不是「非互動模式跑不了 skill」——同一個 `-p` 模式已成功跑完 `dropoff` 並落檔（見 TEST_PLAN CROSS-05）。⁶ `recap` 與 `blind-review` 於 v0.7.0 新增，**跨工具皆未實測**：表中評級是依「規則類／需子代理」推論的，不是量過的。
 ⁷ `new-mission` 與 `ai-search` 於 v0.8.0 自上游 `tingyulu/MyR2D2` v0.7.3 採納，v0.8.1–v0.8.4 補上 Windows 修復與實測。上兩列的評級**現在全部量過**：**安裝層** `codex`／`claude-code`／`gemini-cli`／`cursor`／`github-copilot` 五個目標各 **14/14、0 Skipped**；**發現層** Gemini 未信任時列出 0 支、信任後 **14 支全 `[Enabled]`**（0.58.0，trusted-folder 是無聲關卡）；**執行層**以 `dropoff` 在 **Codex CLI／Claude Code CLI／Gemini CLI 三者各實跑一次**，產出的交接卡 frontmatter 逐欄符合規格，且三者都獨立走到「無門鈴能力→降級不通知」（CROSS-05，此項自 repo 建立以來首次實測）；`ai-search` 44 項行為矩陣每次 push 實跑，**`ok` 路徑預設 codex 後端與可插拔後端都驗過**，失敗分類亦在真實後端驗過。**還沒量的**：執行層抽測只涵蓋 `dropoff` 一支，不自動延伸到需外部 connector（`flight-to-calendar`）或需子代理（`blind-review`）的 skill；`cursor`／`github-copilot` 只驗安裝層（本機無此二工具）；免費方案帳號**刻意不驗**（需另外申請帳號，借用他人帳號不具代表性——這是決定，不是待辦）。`ai-search` 需要一個**會上網搜尋**的後端（預設 Codex CLI 內建搜尋，可用 `AI_SEARCH_CMD` 換掉——但換的後端也得會搜尋）；沒有後端／沒登入回 `skipped_*` 並回 0，自動化只看退出碼會把「本次沒查證」當成功，要分辨就解析 stdout 末行的 `AI_SEARCH_STATUS:`。逐項證據見 [docs/TEST_PLAN.md](docs/TEST_PLAN.md) F 段、CROSS-02 與 CROSS-05。
+⁸ `model-change` 自上游 v0.9.1 採納。掃描器找的是 **Claude Code 的設定與 `claude -p` 呼叫**，其他工具沒有這些東西可掃，只剩十類檢查表可用。Windows 11 原生實測自測 56/56（2026-12-25），其他工具的安裝與執行未實測。
 
 - **Gemini CLI／Codex CLI**：三層皆已實測——Gemini 於 0.58.0 兩情境驗發現層（未信任 0/14、信任後 14/14 全 `[Enabled]`），**trusted-folder 是道無聲關卡：skill 沒出現時先信任專案資料夾**；兩者的執行層均以 `dropoff` 實跑通過（見 TEST_PLAN CROSS-05）。
 - **ChatGPT**：無 CLI／無檔案系統，唯一路徑＝手動貼入（見 adapters）。
@@ -107,7 +110,7 @@ cp -rn agent-astromech/skills/* ~/.claude/skills/
 
 先照「手動複製」段 `git clone`（或 GitHub 網頁 **Code → Download ZIP**）取得 repo，再把要用的 skill 資料夾（`skills/<名稱>/`）加進你的 Cowork 專案 skills（或專案目錄的 `.claude/skills/`）。
 
-裝完打 `/save-all`、`/dropoff`、`/pickup`、`/recap`、`/daily-debrief`、`/new-mission`、`/damage-report`、`/blind-review`、`/ai-review`、`/ai-search` 等即可觸發，或用上面任一語言的自然語句。
+裝完打 `/save-all`、`/dropoff`、`/pickup`、`/recap`、`/daily-debrief`、`/new-mission`、`/damage-report`、`/blind-review`、`/model-change`、`/ai-review`、`/ai-search` 等即可觸發，或用上面任一語言的自然語句。
 
 ## 更新
 
@@ -117,7 +120,7 @@ skill 裝進去的是當下快照，**有新版不會自動通知**。更新方�
 npx skills update
 ```
 
-一行更新所有已裝 skill（來源記在安裝時的 lock 檔；`-g`／`-p` 限定全域／專案層）。Plugin 路徑裝的改用 `/plugin` 介面更新 marketplace。想在新版發布時收到通知：GitHub 上對本 repo **Watch → Custom → Releases**。
+一行更新所有已裝 skill（來源記在安裝時的 lock 檔；`-g`／`-p` 限定全域／專案層）。Plugin 路徑裝的改用 `/plugin` 介面更新 marketplace。想在新版發布時收到通知：GitHub 上對本 repo **Watch → Custom → Releases**。⚠️ 本 repo **後來新增的 skill 不會被 `update` 帶進來**，要再跑一次 `npx skills add SanHsien/agent-astromech`。
 
 ## 一組 skill、兩種語言習慣
 
@@ -141,6 +144,7 @@ Claude 讀繁中指令、照樣用你的對話語言回覆 —— 英文使用�
 | new-mission | 無（純規則;第 3 步進階節的 `ai-review` 送審是選用交叉引用） |
 | damage-report | 無（純規則;第 5 問提到的 `/dropoff`、進階節的 `ai-review` 都是選用交叉引用） |
 | blind-review | **能派唯讀子代理的環境**（子代理拿不到對話是本 skill 的前提；派不出來就人工另開一個乾淨對話代替）。與 `ai-review` 互補不重疊：這支換脈絡，那支換模型家族 |
+| model-change | **python3**（純標準庫；附 `--selftest` 56 項與 `tests/run.sh`）。掃描對象是 Claude Code 的設定目錄與你列進範圍的腳本目錄，不改被掃的檔、不連網 |
 | ai-review | **二審後端**(預設 Codex CLI;`AI_REVIEW_CMD` 可換任何讀 stdin／吐 stdout 的命令)＋POSIX shell。內建 600 秒 wall-clock timeout，可用 `--timeout` 調整。無額外套件依賴:不需 npm 套件、brew formula 或自備 API key。附 52 項回歸測試(`tests/matrix.sh`,不燒額度) |
 | ai-search | **會上網搜尋的後端**(預設 Codex CLI 內建 `web_search`;`AI_SEARCH_CMD` 可換,但換的後端也得會搜尋)＋POSIX shell。無額外套件依賴。附 44 項回歸測試(`tests/matrix.sh`,不燒額度、不連網) |
 | token-optimizer | 無（規則類 skill;Workflow 相關條目需要有 Workflow tool 的環境——Workflow＝Claude Code 的多代理編排功能;§1「進階兜底」僅 Claude Code CLI 生效） |
@@ -162,15 +166,15 @@ dropoff/pickup 預設是零依賴的檔案版；如果你有自己的任務系�
 agent-astromech/
 ├── .claude-plugin/                    ← plugin.json + marketplace.json(單一 plugin)
 ├── .github/workflows/                 ← CI(YAML 驗證、守門 grep、行為矩陣、harvest 測試)
-├── skills/                            ← 14 支 skill(繁中本體、雙語觸發)
+├── skills/                            ← 15 支 skill(繁中本體、雙語觸發)
 │   ├── save-all/  ├── dropoff/  ├── pickup/  ├── recap/
 │   ├── mission-log/  ├── daily-debrief/  ├── weekly-debrief/
 │   ├── new-mission/  ├── damage-report/  ├── blind-review/
-│   ├── ai-review/  ├── ai-search/
+│   ├── model-change/  ├── ai-review/  ├── ai-search/
 │   └── token-optimizer/  └── flight-to-calendar/
 ├── prompts/                           ← 免安裝簡版(貼進 Chat 就能用)
 ├── docs/                              ← 測試計畫、外部前提的查證記錄
-│   └── cheatsheet.md                  ← 14 支速查小抄
+│   └── cheatsheet.md                  ← 15 支速查小抄
 ├── adapters/openai/                   ← ChatGPT / Codex 移植包（其餘工具由 npx skills 直接安裝，不需移植包）
 ├── README.md                          ← 本頁(中文為主)
 └── README.en.md                       ← English

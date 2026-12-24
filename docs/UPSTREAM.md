@@ -131,6 +131,19 @@ v0.8.1 收尾時仍掛著兩項「本 fork 未驗」。兩項都用繞道補上�
 
 結構：`docs/cheatsheet*`、`README*`、`CLAUDE.md`、`marketplace.json` 的上游改動都只為 `systems-check` 與 12→13 計數，隨該 skill 一併 defer，不單獨收。
 
+## 2026-12-25 審查：`32bef4e` → `610939d`（6 個 commit；PR 0、issue 0）
+
+| 上游 commit | 內容 | 判斷 | 證據 |
+|---|---|---|---|
+| `1966377` `757f7ef` `8cb149b` | 新 skill `model-change`：掃描器（純標準庫、不連網、不改被掃的檔）、自測與命令列測試、三個掃描落差的修正 | `adopt` | Windows 原生自測 56/56（UTF-8 與 cp950）；另以真實 Windows 路徑實跑，沒寫模型的呼叫與舊模型 ID 都有列出。skill 三檔照上游原文 |
+| `2064a75` 等對 `ai-review`／`ai-search` 測試矩陣的改動 | 測試前隔離 shell 啟動檔，並先確認受測的 `codex` 是替身 | `adopt` | 防止測試真的呼叫付費後端；兩支矩陣在 `tools/dev_check.ps1` 全過 |
+| `2064a75` `b07cb0b` | 上游版號 v0.9.0／v0.9.1 | `skip` | 版號是 fork 自己的序列 |
+| `610939d` | README 更新節：新增的 skill 不會被 `update` 帶進來 | `adopt` | 兩份 README 同步補上，指令改成本 fork |
+| `docs/TEST_PLAN.md` REG-03b（plugin 沙盒安裝） | 人工測項 | `skip` | 本 fork 的安裝驗證由 `tools/windows_agent_smoke.ps1` 執行 |
+| `docs/cheatsheet.en.md`、`.html`、兩張 `.png` | 小抄圖卡 | `skip` | 與先前判斷相同：支數與本 fork 不符 |
+
+`systems-check` 仍維持 2026-10-25 的 `defer`。
+
 ## 判斷規則
 
 - `adopt`：本 fork 已採用並有驗證證據。

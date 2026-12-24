@@ -36,7 +36,7 @@ for f in sorted(glob.glob('skills/*/SKILL.md')):
 "
 ```
 
-**通過**：全部 skill（v0.8.0 起為 14 支）全 `OK`。有第二個 parser（ruby psych／js-yaml）就交叉驗。這是 v0.1.1 事故的直接回歸項。
+**通過**：全部 skill（現為 15 支）全 `OK`。有第二個 parser（ruby psych／js-yaml）就交叉驗。這是 v0.1.1 事故的直接回歸項。
 ⚠️ 驗證器自己也要驗：跑一次**故意壞掉的 YAML**（如 `description: bad: colon`）確認它真的會 FAIL，否則你可能在看一個永遠說 OK 的空轉腳本。
 
 ### REG-02 🟢 agentskills.io 官方 validator
@@ -46,7 +46,7 @@ npm ci --ignore-scripts --no-audit --no-fund
 for d in skills/*/; do ./node_modules/.bin/skills-ref validate "$d"; done
 ```
 
-**通過**：全數（現為 14 支）全過。驗 name 格式（小寫/連字號/=目錄名）、description ≤1024 字等規格硬約束。
+**通過**：全數（現為 15 支）全過。驗 name 格式（小寫/連字號/=目錄名）、description ≤1024 字等規格硬約束。
 
 ### REG-03 🟢 本地安裝煙霧測試
 
@@ -58,7 +58,7 @@ git -C "$TARGET" init -q
 (cd "$TARGET" && "$REPO_ROOT/node_modules/.bin/skills" add "$REPO_ROOT" --copy -y)
 ```
 
-**通過**：回報 `Installed 14 skills`（與 repo 現有支數一致）、0 個 Skipped。
+**通過**：回報 `Installed 15 skills`（與 repo 現有支數一致）、0 個 Skipped。
 
 ### REG-04 🟢 公開內容守門
 
@@ -642,6 +642,28 @@ for s in sh dash bash; do SH=$s sh skills/ai-search/tests/matrix.sh; done   # �
 
 ---
 
+## G. model-change（新模型上線盤點，2026-12-25 自上游 v0.9.1 採納）
+
+測試全部用合成資料，不讀真的 `~/.claude`、不連網。
+
+### G-01 🟢 掃描器內建自測
+
+```bash
+python skills/model-change/scripts/model_audit.py --selftest
+```
+
+**通過**：末行 `selftest N/N`、退出碼 0。Windows 11 原生實測 56/56（2026-12-25，UTF-8 與 cp950 兩種編碼各跑一次）；做不出符號連結或沒權限目錄的環境會少幾條並印 `[SKIP]`。`tools/dev_check.ps1` 每次都跑這一項。
+
+### G-02 🟢 命令列四案（僅 Linux CI）
+
+`sh skills/model-change/tests/run.sh`，一般 locale 與 `LC_ALL=C` 各一次，由 `.github/workflows/ci.yml` 執行。⚠️ 在 Windows 的 Git Bash 會停在自訂範圍那一案（rc 3）：測試把 `/tmp/...` 路徑寫進範圍檔，原生 Python 認不得。這是測試腳本的限制；改用 `D:/...` 這種路徑實跑掃描器，結果正確（2026-12-25）。
+
+### G-03 ✋ 換模型時端到端
+
+真的有新模型上線時照 `SKILL.md` 走一輪，把掃描器沒找到的寫法補成自測案例。尚未跑過。
+
+---
+
 ## C. 相容性結論快照（Gemini 安裝層與發現層 2026-09-06 由本 fork 重驗；其餘各列日期見格內）
 
 | 工具 | 安裝層 | 發現層 | 執行層 |
@@ -658,3 +680,5 @@ for s in sh dash bash; do SH=$s sh skills/ai-search/tests/matrix.sh; done   # �
 📌 這條註記的價值不在數字（數字已過期），而在方法：**表格數字只能被重跑取代，不能被推算取代**。`recap`／`blind-review` 兩支仍無新外部依賴（前者純規則，後者需環境能派唯讀子代理，派不出來的降級路徑寫在 skill 與 adapters 矩陣裡），兩支的執行層仍未驗。
 
 註（v0.8.0）：自上游 v0.7.3 採納 `new-mission` 與 `ai-search`，repo 現有支數由 12 變 14。上表各格的實測數字**一律不改寫成 14/14**——那不是本 fork 量出來的。上游在 2026-08-29 對 gemini-cli／codex 逐一 `--agent` 重驗過 12/12（0 Skipped，skills CLI 1.5.23），但那是**上游 12 支**的 working tree，不含本 fork 的 `recap`／`blind-review`，兩者不可相加。CROSS-01 與 REG-03 的通過標準本來就寫成「支數＝repo 現有支數」，重跑一次即可更新；在重跑之前，README 矩陣的這兩列掛註⁷（評級沿用上游實測、本 fork 未重驗）。新增依賴只有一項：`ai-search` 需要一個**會上網搜尋**的後端，沒有時回 `skipped_*` 並回 0（降級不中斷，見 F-03）。
+
+註（2026-12-25）：採納 `model-change` 後 repo 支數由 14 變 15。上表的 14/14 是當時量到的數字，**不改寫成 15/15**；要更新就重跑 CROSS-01。

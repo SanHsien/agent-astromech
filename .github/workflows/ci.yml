@@ -43,8 +43,8 @@ jobs:
           import yaml, glob, re, sys
           fails = 0
           files = sorted(glob.glob('skills/*/SKILL.md'))
-          if len(files) != 14:
-              print(f'FAIL skill 數量 {len(files)} != 14(新增/刪除 skill 要同步改這裡與 README 計數)')
+          if len(files) != 15:
+              print(f'FAIL skill 數量 {len(files)} != 15(新增/刪除 skill 要同步改這裡與 README 計數)')
               fails += 1
           for f in files:
               m = re.match(r'^---\n(.*?)\n---\n', open(f, encoding='utf-8').read(), re.S)
@@ -131,6 +131,11 @@ jobs:
             echo "== $s =="
             SH=$s sh skills/ai-search/tests/matrix.sh || exit 1
           done
+
+      - name: model-change 回歸(自測＋預設範圍＋自訂範圍與 --json＋結束碼;LC_ALL=C 再跑一次)
+        run: |
+          sh skills/model-change/tests/run.sh
+          LC_ALL=C sh skills/model-change/tests/run.sh
 
       - name: mission-log harvest 測試(含 LC_ALL=C 變體)
         run: |

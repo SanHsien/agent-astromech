@@ -14,7 +14,7 @@
 
 主要開發平台是 Windows 11；Codex／Claude 等 Windows Desktop、Windows TUI 與 Windows CLI 都是一級宿主。Git Bash 只提供必要的 POSIX shell 相容層，Linux CI 補驗 POSIX 權限與多 shell 語義。
 
-專案名稱為 agent-astromech、保留上游作者歸屬、上游 12 支 skill（fork 另加 `recap`、`blind-review`，共 14 支）、公開介面與 MIT 授權。fork 的維護差異記在 [`FORK.md`](FORK.md)、[`docs/DECISIONS.md`](docs/DECISIONS.md) 與 [`docs/UPSTREAM.md`](docs/UPSTREAM.md)。
+專案名稱為 agent-astromech、保留上游作者歸屬、上游 13 支 skill（fork 另加 `recap`、`blind-review`，共 15 支）、公開介面與 MIT 授權。fork 的維護差異記在 [`FORK.md`](FORK.md)、[`docs/DECISIONS.md`](docs/DECISIONS.md) 與 [`docs/UPSTREAM.md`](docs/UPSTREAM.md)。
 
 ## 硬性邊界
 
@@ -145,25 +145,25 @@ skill 的行為／觸發詞／依賴一改，**同一個 commit 內**掃完下�
 
 | 位置（錨點） | 行號快照 | 內容 |
 |---|---|---|
-| `README.md` 開頭定位句 | L13 | 「**14 支** skills」計數字串 |
-| `README.md` skill 總表 | L15–30 | 一句話＋Astromech 隱喻 |
-| `README.md` `## 這套東西怎麼開發的` | L32–36 | 失憶引言＋自我修正敘事（二審缺陷數、測項數——測試計數一變這裡也要動） |
-| `README.md` `## 相容性矩陣` | L38–67 | 五欄：CLI／Cowork／Gemini／Codex／ChatGPT，含 ✅\* 分級註、trusted-folder、日誌三支資料來源、門鈴註³、ai-review 後端註⁴、fork 新增支數的未實測註⁶⁷ |
-| `README.md` `## 安裝` 末句「裝完打…」 | L110 | 逐一點名可觸發的斜線命令 |
-| `README.md` `## 更新` | L112–120 | `npx skills update`／plugin 更新法／Watch Releases 通知 |
-| `README.md` `## 一組 skill、兩種語言習慣` | L122–129 | **逐字引用各 skill description 的中英觸發詞例句**，改觸發詞必同步 |
-| `README.md` `## 各 skill 的依賴` | L131–149 | 依賴表（日誌三支的相依關係、門鈴選用增強、ai-review／ai-search 的後端需求在此宣告；兩格各含**測項數**——測試計數一變這裡也要動） |
-| `README.md` `## Repo 結構` tree | L159–177 | skill 目錄名＋「14 支 skill」計數＋`prompts/`／`docs/`／`.github/` 列 |
-| `README.en.md` | 同上各項 | 對應英文列（**兩檔行號目前完全對齊，各 187 行**，改完要複驗仍對齊；CI 有「README 雙語行數對齊」關卡） |
-| `docs/cheatsheet.md` | 全檔 | 14 支速查表：四群分組＋逐字引自 description 的觸發詞節選——新增／刪除 skill 或改觸發詞要同步 |
+| `README.md` 開頭定位句 | L13 | 「**15 支** skills」計數字串 |
+| `README.md` skill 總表 | L15–31 | 一句話＋Astromech 隱喻 |
+| `README.md` `## 這套東西怎麼開發的` | L33–37 | 失憶引言＋自我修正敘事（二審缺陷數、測項數——測試計數一變這裡也要動） |
+| `README.md` `## 相容性矩陣` | L39–70 | 五欄：CLI／Cowork／Gemini／Codex／ChatGPT，含 ✅\* 分級註、trusted-folder、日誌三支資料來源、門鈴註³、ai-review 後端註⁴、fork 新增支數的未實測註⁶⁷ |
+| `README.md` `## 安裝` 末句「裝完打…」 | L113 | 逐一點名可觸發的斜線命令 |
+| `README.md` `## 更新` | L115–123 | `npx skills update`／plugin 更新法／Watch Releases 通知 |
+| `README.md` `## 一組 skill、兩種語言習慣` | L125–132 | **逐字引用各 skill description 的中英觸發詞例句**，改觸發詞必同步 |
+| `README.md` `## 各 skill 的依賴` | L134–153 | 依賴表（日誌三支的相依關係、門鈴選用增強、ai-review／ai-search 的後端需求在此宣告；兩格各含**測項數**——測試計數一變這裡也要動） |
+| `README.md` `## Repo 結構` tree | L163–181 | skill 目錄名＋「15 支 skill」計數＋`prompts/`／`docs/`／`.github/` 列 |
+| `README.en.md` | 同上各項 | 對應英文列（**兩檔行號目前完全對齊，各 195 行**，改完要複驗仍對齊；CI 有「README 雙語行數對齊」關卡） |
+| `docs/cheatsheet.md` | 全檔 | 15 支速查表：四群分組＋逐字引自 description 的觸發詞節選——新增／刪除 skill 或改觸發詞要同步 |
 | `prompts/<skill>.md`＋`.en.md` | — | **免安裝簡版**（規則類 skill 適用，damage-report 首例）：skill 的五問／規則本體一改，簡版兩檔要同步改寫，別讓簡版變舊版 |
 | `docs/TEST_PLAN.md` C 段快照 | 文末表格 | 相容性結論快照——README 矩陣評級一動，這裡要同步（反之亦然，見 TEST_PLAN CROSS-07） |
 | `docs/TEST_PLAN.md` D 段 | C 段之前 | 交接門鈴測項 D-01～06——dropoff/pickup 的門鈴行為一改要同步 |
 | `docs/TEST_PLAN.md` E 段＋`docs/AI_REVIEW_SOURCES.md` | D 段之後 | ai-review 測項 E-01～09 與**外部前提的查證原文**（方案涵蓋、安裝／登入指令）——腳本行為或引導文字一改要同步；查證超過兩週視為過期 |
 | `.claude-plugin/plugin.json` | L3 | `description` 逐一點名各 skill |
 | `.claude-plugin/marketplace.json` | L11 | `plugins[0].description` 同上 |
-| `adapters/openai/README.md` 可移植性總表 | L12–24 | 逐列對應各組 skill |
-| `adapters/openai/README.md` Codex 安裝腳本 | L47 | 備援法 `for s in ...` 的 skill 清單 |
+| `adapters/openai/README.md` 可移植性總表 | L12–25 | 逐列對應各組 skill |
+| `adapters/openai/README.md` Codex 安裝腳本 | L48 | 備援法 `for s in ...` 的 skill 清單 |
 
 `adapters/openai/README.md` 的矩陣是**獨立撰寫、非複製貼上**（用字與判斷邏輯都跟 README 不同）—— 要人工比對邏輯是否仍成立，不能只靠 diff 對照。
 

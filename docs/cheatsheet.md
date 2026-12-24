@@ -1,6 +1,6 @@
 # agent-astromech 速查小抄（Cheatsheet）
 
-一張表找齊 14 支 skill 的「什麼時候用、怎麼喊」。安裝與相容性見 [README](../README.md)；觸發詞為節選，完整清單在各 `skills/*/SKILL.md` 的 description。
+一張表找齊 15 支 skill 的「什麼時候用、怎麼喊」。安裝與相容性見 [README](../README.md)；觸發詞為節選，完整清單在各 `skills/*/SKILL.md` 的 description。
 
 ## 收工與交接
 
@@ -26,6 +26,7 @@
 | `/new-mission` | 三步以上或做錯難回頭的新任務：先問→計畫→點頭才動手→收尾報告 | 「新任務」「開工簡報」「先問我再做」 | "mission brief", "plan before doing" |
 | `/damage-report` | 開發／研究收尾寫回報前的五問自檢 | 「收尾自檢」「跑五問」 | "damage report", "self-review" |
 | `/blind-review` | 派一個沒看過對話的子代理攻擊你的改動，再產出給人看的導讀 | 「對抗式審查」「攻擊這個改動」「blind review」 | "attack this change", "blind review" |
+| `/model-change` | 新模型上線時，盤點哪些設定、排程、腳本要跟著調整（只盤點不改） | 「新模型出來了」「換模型要改什麼」「模型換代」 | "new model release", "model migration checklist" |
 | `/ai-review` | 產出送另一個模型二審，消化意見再回報 | 「送二審」「跨模型 review」 | "second opinion", "cross-model review" |
 | `/ai-search` | 帶引用的即時網路查證，查不到就說查不到 | 「查證」「上網查一下」「這是不是真的」 | "fact-check this", "what is the latest" |
 
@@ -36,4 +37,4 @@
 | `token-optimizer` | 呼叫 Agent／Workflow 派工前必讀的節流規則（自動觸發型） | 「省 token」「配額」 | "save tokens", "don't burn my limit" |
 | `flight-to-calendar` | 把已訂航班加進 Google Calendar，跨時區正確、傍晚／清晨航段標日落日出座位 | 「把航班加到行事曆」 | "add my flights to the calendar" |
 
-> 🤖 上游 `tingyulu/MyR2D2` 另附一張同內容的 4:5 圖卡（`docs/cheatsheet.png`）。本 fork **未收錄**：那張卡是 12 支的渲染圖，與本 fork 的 14 支對不上，而 fork 沒有重製它的來源檔——寧可缺一張圖，也不放一張講錯支數的圖。
+> 🤖 上游 `tingyulu/MyR2D2` 另附一張同內容的 4:5 圖卡（`docs/cheatsheet.png`）。本 fork **未收錄**：那張卡是 12 支的渲染圖，與本 fork 的 15 支對不上，而 fork 沒有重製它的來源檔——寧可缺一張圖，也不放一張講錯支數的圖。

@@ -57,6 +57,9 @@ try {
     Invoke-Gate 'mission-log harvest tests' {
         & $python skills/mission-log/tests/harvest_test.py
     }
+    Invoke-Gate 'model-change scanner self-test' {
+        & $python skills/model-change/scripts/model_audit.py --selftest
+    }
     if ($Quick) {
         Write-Host '==> ai-review/ai-search matrices -- SKIPPED (-Quick)'
     } else {
