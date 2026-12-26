@@ -12,3 +12,4 @@ __pycache__/
 node_modules/
 upstream-review-report.md
 skills-lock.json
+dependency-freshness-report.md
