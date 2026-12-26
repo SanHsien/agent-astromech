@@ -16,6 +16,7 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  # 與平台無關的內容檢查；行為測試只在下面的 Windows gate 跑。
   ci:
     runs-on: ubuntu-latest
     timeout-minutes: 20
@@ -34,8 +35,8 @@ jobs:
       - name: Install pinned maintainer tools
         run: npm ci --ignore-scripts --no-audit --no-fund
 
-      - name: 安裝依賴(多 shell + pyyaml;用 apt 避開 pip externally-managed 問題)
-        run: sudo apt-get update -qq && sudo apt-get install -y -qq zsh ksh dash python3-yaml
+      - name: 安裝 pyyaml(用 apt 避開 pip externally-managed 問題)
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq python3-yaml
 
       - name: REG-01 YAML frontmatter 雙 parser(python+ruby,各含陽性對照)
         run: |
@@ -117,35 +118,6 @@ jobs:
           test "$(wc -l < README.md)" -eq "$(wc -l < README.en.md)" \
             || { echo "FAIL README.md 與 README.en.md 行數不等"; exit 1; }
           echo "OK $(wc -l < README.md) 行對齊"
-
-      - name: ai-review 行為矩陣(5 shell × 46 項)
-        run: |
-          for s in sh dash bash ksh zsh; do
-            echo "== $s =="
-            SH=$s sh skills/ai-review/tests/matrix.sh || exit 1
-          done
-
-      - name: ai-search 行為矩陣(5 shell × 44 項)
-        run: |
-          for s in sh dash bash ksh zsh; do
-            echo "== $s =="
-            SH=$s sh skills/ai-search/tests/matrix.sh || exit 1
-          done
-
-      - name: model-change 回歸(自測＋預設範圍＋自訂範圍與 --json＋結束碼;LC_ALL=C 再跑一次)
-        run: |
-          sh skills/model-change/tests/run.sh
-          LC_ALL=C sh skills/model-change/tests/run.sh
-
-      - name: mission-log harvest 測試(含 LC_ALL=C 變體)
-        run: |
-          python3 skills/mission-log/tests/harvest_test.py
-          LC_ALL=C python3 skills/mission-log/tests/harvest_test.py
-
-      - name: 維護型 fork 契約與 upstream checker 單元測試
-        run: |
-          python3 -m unittest discover -s tests -p 'test_*.py' -v
-          python3 tools/check_repo_contract.py
 
       - name: Git whitespace gate
         # Every commit being introduced, not just the tip: `before` on a push,

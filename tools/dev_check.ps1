@@ -60,6 +60,11 @@ try {
     Invoke-Gate 'model-change scanner self-test' {
         & $python skills/model-change/scripts/model_audit.py --selftest
     }
+    Invoke-Gate 'model-change regression (Git Bash)' {
+        $env:PYTHON = $python -replace '\\', '/'
+        & $bash skills/model-change/tests/run.sh
+        Remove-Item Env:PYTHON -ErrorAction SilentlyContinue
+    }
     if ($Quick) {
         Write-Host '==> ai-review/ai-search matrices -- SKIPPED (-Quick)'
     } else {

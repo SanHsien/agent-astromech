@@ -183,3 +183,9 @@ Baseline 推進至 `610939dfa2b352b021c28d06bebff4638b5e59b6`。逐筆證據見 
 ## 2026-12-25：`skills` 從 1.7.4 升到 1.12.2
 
 這是維護用的打包工具，不是執行時相依。1.8～1.12 把專案技能的預設位置統一到 `.agents/skills`，並在互動模式加上風險提示；本 repo 的打包流程以完整檢查（`tools/dev_check.ps1`）驗證。`tar` 的 `overrides` 保留。
+
+## 2026-12-26：CI 只在 Windows 跑
+
+維護者只使用 Windows（2026-12-22 決定不維護 macOS 與 Linux）。Linux job 只留與平台無關的內容檢查（YAML、公開內容、雙語行數）；行為矩陣、harvest、model-change 與單元測試只在 Windows gate 跑，其中 model-change 回歸測試是這次新納入的。代價：zsh／ksh／dash 與 POSIX `0600` 權限不再有自動驗證，不再宣稱已驗。
+
+**重審條件**：要在 Linux 或 macOS 上實際使用時。

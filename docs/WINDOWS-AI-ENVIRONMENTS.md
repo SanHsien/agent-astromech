@@ -34,7 +34,7 @@ Cursor、Gemini CLI、GitHub Copilot 或未來新增的 Windows TUI／CLI，可�
 
 ## Linux CI 的角色
 
-Linux 不是本 fork 的主要互動開發介面；CI 只補驗 Git Bash／NTFS 無法證明的 POSIX mode bit、5-shell 行為與 workflow 一致性。Windows gate 仍是本機 canonical entrypoint。
+Linux 不是本 fork 的主要互動開發介面；2026-12-26 起 CI 的 Linux job 只做與平台無關的內容檢查，不跑行為測試；POSIX mode bit 與 zsh／ksh／dash 行為沒有自動驗證。Windows gate 仍是本機 canonical entrypoint。
 
 ## 高成本抽測停止條件
 

@@ -497,7 +497,7 @@ skill 層三項行為皆正確、damage-report 整合節可達）。
 
 **通過**：README 宣稱支援的平台與帳號方案都實跑過。
 狀態（2026-08-24）：✅ **Linux 經 CI（ubuntu-latest）**——ai-review 矩陣 5 shell × 52 項、ai-search 5 shell × 44 項與 harvest 測試隨每次 push 實跑；
-✅ **Windows 11 Git Bash 已納入 canonical gate，但 POSIX `0600` 由 Linux CI 驗證**。
+✅ **Windows 11 Git Bash 已納入 canonical gate**。2026-12-26 起 CI 不再跑 Linux 矩陣，上述 Linux 結果與 POSIX `0600` 只是當時的紀錄。
 
 🚫 **免費方案帳號：刻意不驗，本項就此結案（2026-09-07 決定）** ——
 不是「還沒排到」，是**決定不做**。驗它需要另外申請一個免費 ChatGPT／Codex 帳號，
@@ -535,8 +535,7 @@ for s in /bin/sh /bin/dash /bin/bash /bin/ksh /bin/zsh; do SH=$s sh skills/ai-se
 （2026-09-05，`sh`／`dash`／`bash` 各 **43 過 / 0 失敗 / 1 略過**，exit 0）——該 1 略＝落檔權限 `0600`，
 NTFS 不提供 POSIX mode-bit 證據，比照 ai-review 由 Linux CI 權威驗證（本 fork 為此在
 `tests/matrix.sh` 補上與 ai-review 同形的 `MINGW*|MSYS*` 略過分支，上游無此分支）。
-矩陣已接進兩個 canonical gate（`tools/dev_check.sh`、`tools/dev_check.ps1` 的 `sh`／`bash`）
-與 CI（ubuntu-latest 五 shell），隨每次 push 實跑。
+矩陣已接進兩個 canonical gate（`tools/dev_check.sh`、`tools/dev_check.ps1` 的 `sh`／`bash`），CI 的 Windows gate 隨每次 push 實跑（Linux 五 shell 已於 2026-12-26 停跑）。
 v0.8.1 新增第 44 項「傳給後端的 `-C` 路徑格式」（見 F-05），並修掉兩個讓本段長期不可信的
 測試自身缺陷：① frontmatter 驗證把 POSIX 路徑交給原生 Windows `python3` → `FileNotFoundError`
 誤判成 YAML 壞掉；② 改走 stdin 後仍依 locale 解碼，cp950 把 UTF-8 中文解成代理字元 →

@@ -11,7 +11,7 @@ export PYTHONUTF8=1 PYTHONIOENCODING=utf-8   # CI 常是 C／POSIX locale，別�
 HERE=$(cd "$(dirname "$0")" && pwd -P)
 SCAN="$HERE/../scripts/model_audit.py"
 PY=${PYTHON:-python3}
-TMP=$(cd "$(mktemp -d "${TMPDIR:-/tmp}/model-change-test.XXXXXX")" && pwd -P)
+TMP=$(cd "$(mktemp -d "${TMPDIR:-/tmp}/model-change-test.XXXXXX")" && { pwd -W 2>/dev/null || pwd -P; })   # Git Bash 要 Windows 路徑，JSON 裡的 /tmp 原生 Python 讀不到
 trap 'rm -rf "$TMP"' EXIT
 # 測試資料裡的執行檔名稱與模型 ID 用變數拼：這支檔被掃描器掃到時，不該有任何一行被判讀成呼叫或模型 ID
 C=claude

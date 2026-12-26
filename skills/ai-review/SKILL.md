@@ -167,7 +167,7 @@ sh <本skill目錄>/tests/matrix.sh          # 加 SH=bash 可指定用哪個 sh
 （狀態分類、`--strict`／`--soft-fail`、可插拔後端、`set -e`＋`$(…)`＋wrapper 呼叫鏈、
 路徑含空白、後端 wall-clock timeout、落檔目錄不可寫、stdin 來源、用法錯誤、同秒並發落檔、特殊檔名、**傳給後端的路徑格式**），
 並以真實 Codex CLI 驗過 `ok` 路徑（**macOS 環境**）。
-Linux 由 CI（ubuntu-latest）跑同一份矩陣；Windows 11 的 Git Bash 會跑完整行為案例，但 NTFS 無法提供 POSIX `0600` mode-bit 證據，因此該一項明確略過並由 Linux CI 權威驗證。**Windows 上的真實後端只驗到 `failed_quota` 被正確分類，`ok` 路徑未驗**（測試當下帳號已達用量上限）。**免費方案帳號未實測** —— 沒驗過的一律別當保證。
+CI 在 Windows 11 的 Git Bash 跑同一份矩陣；NTFS 無法提供 POSIX `0600` mode-bit 證據，該一項明確略過。Linux 矩陣跑到 2026-12-26 為止，之後未再驗證。**Windows 上的真實後端只驗到 `failed_quota` 被正確分類，`ok` 路徑未驗**（測試當下帳號已達用量上限）。**免費方案帳號未實測** —— 沒驗過的一律別當保證。
 
 🪟 **Windows 專屬前提**：Git Bash 上的 `codex` 是**原生 Windows 執行檔**，看不懂 `/tmp/xxx`
 這種 POSIX 路徑。腳本會自動用 `cygpath` 把傳給後端的 `-C`／`-o` 轉成 Windows 形式；
