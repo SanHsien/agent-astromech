@@ -189,3 +189,11 @@ Baseline 推進至 `610939dfa2b352b021c28d06bebff4638b5e59b6`。逐筆證據見 
 維護者只使用 Windows（2026-12-22 決定不維護 macOS 與 Linux）。Linux job 只留與平台無關的內容檢查（YAML、公開內容、雙語行數）；行為矩陣、harvest、model-change 與單元測試只在 Windows gate 跑，其中 model-change 回歸測試是這次新納入的。代價：zsh／ksh／dash 與 POSIX `0600` 權限不再有自動驗證，不再宣稱已驗。
 
 **重審條件**：要在 Linux 或 macOS 上實際使用時。
+
+## 2026-12-30：`tar` 升到 8.2.3，`skills` 1.13.1 先不跟
+
+`tar` 8.1.8 以前有安全漏洞（Dependabot #12），鎖檔更新到 8.2.3，由 `overrides` 控制的範圍不用改。
+
+`skills` 1.13.1 在 2026-12-29 才發布，等滿 7 天再評估；延後記在 `.github/dependency-deferrals.json`，再出更新的版本時檢查會自動重新提醒。
+
+**重審條件**：2027-01-05 之後，或 1.12.2 出現安全公告。
