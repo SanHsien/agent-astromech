@@ -7,6 +7,8 @@
 
 維護型 fork（上游 `tingyulu/MyR2D2`，審查水位 `610939dfa2b3`，見 `tools/upstream_baseline.json`）：繁中 Agent Skills 與跨模型二審 `ai-review`，補上 Windows canonical gate 與治理文件；2026-10-24 歷史已壓成單一 commit，與上游無共同祖先是已知事實，不是缺陷。健康：2026-10-29 查到 open issue 0、open PR 0、Dependabot 與 Code scanning 告警各 0，`CI`、`CodeQL`、`Dependency freshness`、`Upstream check` 在 `main` 最近一次皆 success（2026-10-29 `gh` 查詢）；最近 release 為 v0.9.1（2026-09-11），之後的 `ai-review` 與 freshness 修正尚未發版。
 
+2027-01-02，維護工具 skills-ref使用的 `js-yaml` 從 4.3.2 升至 4.4.1，修正 [GHSA-2xrw-5p2q-h55j](https://github.com/advisories/GHSA-2xrw-5p2q-h55j)。只更新鎖檔中的這一筆套件，保留原有相容範圍。乾淨安裝後 `npm audit` 及依賴時效檢查通過。
+
 ## 近期：可以直接動手
 | 項目 | 為什麼 | 驗收方式 | 建議執行者 | 證據 |
 | --- | --- | --- | --- | --- |
