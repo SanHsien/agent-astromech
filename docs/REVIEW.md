@@ -34,3 +34,9 @@
 
 - Linux 5-shell（ksh／zsh／yash）與 macOS 真機的新 watchdog：只在 Windows Git Bash 跑了 bash／dash，Linux 由 CI 驗。
 - 真實 transcript 中「沒有 id、只有 requestId」的行有多常見。
+
+## 2027-01-02 維護工具的 YAML 解析器
+
+`c9d87839af` 在鎖檔中將 skills-ref 載入的 js-yaml 從 4.3.2 升至 4.4.1，修正 [GHSA-2xrw-5p2q-h55j](https://github.com/advisories/GHSA-2xrw-5p2q-h55j)。只改這一項的版本、下載網址及完整性欄位，保留原有版本範圍。沒有更動任何技能或安裝設定。
+
+Windows 乾淨安裝後，npm 稽核由一筆高風險公告降至零。依賴時效檢查及 `tools/dev_check.ps1` 均通過，包含技能格式驗證與隔離安裝。
